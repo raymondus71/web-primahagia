@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIM Konstruksi | PT Primahagia Persada Mandiri</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              pink: '#F4B6C2',
+              pinkHover: '#eb9fae',
+              grey: '#6B6E70',
+              greyDark: '#525557',
+              blush: '#FDF4F6',
+              slate: '#212529',
+              surface: '#F8F9FA'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & transisi halus */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F9FA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6B6E70;
+    }
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Pattern arsitektural halus */
+    .arch-grid {
+      background-image: radial-gradient(#6B6E70 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="bg-brand-surface text-brand-slate font-sans antialiased selection:bg-brand-pink selection:text-brand-slate">
+
+  <!-- ==================== LAYAR LOGIN (SIMULASI LOGOUT) ==================== -->
+  <div id="login-screen" class="hidden fixed inset-0 z-50 bg-brand-surface arch-grid flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-gray-200 overflow-hidden fade-in">
+      <div class="bg-brand-blush p-8 text-center border-b border-brand-pink/40">
+        <!-- Logo SVG Kustom -->
+        <div class="w-20 h-20 mx-auto bg-white rounded-2xl shadow-sm flex items-center justify-center p-2 mb-4 border border-brand-pink/30">
+          <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Gedung belakang kiri (Charcoal Grey) -->
+            <path d="M44 46L52 39V52L44 54V46Z" fill="#6B6E70"/>
+            <path d="M56 26L66 17V49L56 51V26Z" fill="#6B6E70"/>
+            <!-- Gedung belakang kanan (Pastel Pink) -->
+            <path d="M74 28L84 36V66L74 58V28Z" fill="#F4B6C2"/>
+            <rect x="76.5" y="42" width="1.8" height="16" fill="white"/>
+            <rect x="80" y="44" width="1.8" height="16" fill="white"/>
+            <path d="M87 52L93 58V76L87 70V52Z" fill="#F4B6C2"/>
+            <!-- Atap Rumah Kiri (Pastel Pink) -->
+            <path d="M22 76L40 57L68 51L50 76H22Z" fill="#F4B6C2"/>
+            <!-- Pilar Kiri (Pastel Pink) -->
+            <path d="M31 80H35V106L31 108V80Z" fill="#F4B6C2"/>
+            <!-- Badan Bangunan Kiri (Charcoal Grey) -->
+            <path d="M39 80H65L47 104L39 106V80Z" fill="#6B6E70"/>
+            <!-- Badan Bangunan Kanan Geometris (Charcoal Grey) -->
+            <path d="M69 52L96 78L75 76L92 91L79 93L98 108L69 104V52Z" fill="#6B6E70"/>
+          </svg>
+        </div>
+        <h1 class="font-display font-extrabold text-lg tracking-wide text-brand-slate">PT PRIMAHAGIA PERSADA MANDIRI</h1>
+        <p class="text-xs font-medium text-brand-grey mt-1 uppercase tracking-widest">Innovating Today For A Better Tomorrow</p>
+      </div>
+
+      <form id="login-form" class="p-8 space-y-5">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-brand-grey mb-1.5">Email Perusahaan</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-brand-grey">
+              <i class="fa-regular fa-envelope"></i>
+            </span>
+            <input type="email" id="login-email" required value="direktur@primahagia.co.id"
+              class="w-full pl-10 pr-4 py-2.5 text-sm bg-brand-surface border border-gray-300 rounded-xl focus:outline-none focus:border-brand-pink focus:ring-2 focus:ring-brand-pink/30 transition" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-brand-grey mb-1.5">Kata Sandi</label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-brand-grey">
+              <i class="fa-solid fa-lock"></i>
+            </span>
+            <input type="password" id="login-pass" required value="primahagia2026"
+              class="w-full pl-10 pr-4 py-2.5 text-sm bg-brand-surface border border-gray-300 rounded-xl focus:outline-none focus:border-brand-pink focus:ring-2 focus:ring-brand-pink/30 transition" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-brand-grey">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked class="rounded text-brand-pink focus:ring-brand-pink" />
+            <span>Ingat sesi manajerial</span>
+          </label>
+          <span class="text-brand-grey font-medium">Portal Internal v1.0</span>
+        </div>
+
+        <button type="submit"
+          class="w-full py-3 px-4 bg-brand-pink hover:bg-brand-pinkHover text-brand-slate font-bold text-sm rounded-xl shadow-sm transition transform active:scale-[0.99] flex items-center justify-center gap-2">
+          <span>Masuk ke Sistem Manajemen</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== APLIKASI UTAMA (DASHBOARD SHELL) ==================== -->
+  <div id="app-shell" class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Overlay Sidebar Mobile -->
+    <div id="mobile-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+    <!-- SIDEBAR NAVIGASI (CHARCOAL GREY #6B6E70) -->
+    <aside id="sidebar"
+      class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-brand-grey text-white flex flex-col justify-between transition-transform duration-300 -translate-x-full lg:translate-x-0 shadow-xl">
+
+      <!-- Bagian Atas: Brand Logo & Identitas -->
+      <div>
+        <div class="p-5 border-b border-white/15 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <!-- Wadah Logo Putih / Blush Tint sesuai panduan -->
+            <div class="w-12 h-12 rounded-xl bg-brand-blush p-1.5 flex items-center justify-center shrink-0 shadow-sm border border-brand-pink/50">
+              <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M44 46L52 39V52L44 54V46Z" fill="#6B6E70"/>
+                <path d="M56 26L66 17V49L56 51V26Z" fill="#6B6E70"/>
+                <path d="M74 28L84 36V66L74 58V28Z" fill="#F4B6C2"/>
+                <rect x="76.5" y="42" width="1.8" height="16" fill="white"/>
+                <rect x="80" y="44" width="1.8" height="16" fill="white"/>
+                <path d="M87 52L93 58V76L87 70V52Z" fill="#F4B6C2"/>
+                <path d="M22 76L40 57L68 51L50 76H22Z" fill="#F4B6C2"/>
+                <path d="M31 80H35V106L31 108V80Z" fill="#F4B6C2"/>
+                <path d="M39 80H65L47 104L39 106V80Z" fill="#6B6E70"/>
+                <path d="M69 52L96 78L75 76L92 91L79 93L98 108L69 104V52Z" fill="#6B6E70"/>
+              </svg>
+            </div>
+            <div>
+              <span class="block font-display font-extrabold text-xs tracking-wider leading-snug text-white">
+                PT PRIMAHAGIA<br />PERSADA MANDIRI
+              </span>
+              <span class="inline-block mt-0.5 text-[10px] px-2 py-0.5 rounded-full bg-brand-pink/20 text-brand-pink font-medium">
+                Design & Build
+              </span>
+            </div>
+          </div>
+
+          <button onclick="toggleSidebar()" class="lg:hidden text-white/80 hover:text-white p-1.5">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Menu Navigasi Utama -->
+        <div class="px-4 py-5">
+          <p class="px-3 text-[11px] font-semibold uppercase tracking-widest text-white/50 mb-3">Menu Manajerial</p>
+          <nav class="space-y-1.5" id="sidebar-nav">
+            <button onclick="navigateTo('profile')" data-menu="profile"
+              class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-all">
+              <i class="fa-solid fa-id-card-clip w-5 text-center"></i>
+              <span>Profile Pengguna</span>
+            </button>
+
+            <button onclick="navigateTo('karyawan')" data-menu="karyawan"
+              class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-all">
+              <i class="fa-solid fa-helmet-safety w-5 text-center"></i>
+              <span>Karyawan</span>
+            </button>
+
+            <button onclick="navigateTo('proyek')" data-menu="proyek"
+              class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-all">
+              <i class="fa-solid fa-building-user w-5 text-center"></i>
+              <span>Proyek</span>
+            </button>
+
+            <button onclick="navigateTo('surat')" data-menu="surat"
+              class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-all">
+              <i class="fa-solid fa-envelope-open-text w-5 text-center"></i>
+              <span>Surat-surat</span>
+            </button>
+
+            <button onclick="navigateTo('keuangan')" data-menu="keuangan"
+              class="nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium transition-all">
+              <i class="fa-solid fa-chart-pie w-5 text-center"></i>
+              <span>Keuangan Perusahaan</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- Bagian Bawah: Slogan & Tombol Keluar (Logout) -->
+      <div class="p-4 border-t border-white/15 space-y-3">
+        <div class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10">
+          <p class="text-[11px] italic text-brand-pink font-medium leading-relaxed">
+            "Innovating Today For A Better Tomorrow"
+          </p>
+        </div>
+
+        <button onclick="openLogoutModal()"
+          class="w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-semibold text-white/90 hover:bg-red-500/20 hover:text-red-200 transition-all border border-transparent hover:border-red-400/30">
+          <i class="fa-solid fa-right-from-bracket w-5 text-center text-brand-pink"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== AREA KONTEN UTAMA ==================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- TOP HEADER BAR -->
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-gray-200 px-4 sm:px-8 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-xl bg-brand-surface text-brand-slate hover:bg-brand-blush border border-gray-200">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h2 id="page-title" class="font-display font-bold text-lg sm:text-xl text-brand-slate">Profile Pengguna & Perusahaan</h2>
+            <p id="page-subtitle" class="text-xs text-brand-grey hidden sm:block">Sistem Informasi Manajemen Konstruksi Terpadu — Jakarta</p>
+          </div>
+        </div>
+
+        <!-- Info User Aktif di Header -->
+        <div class="flex items-center gap-3">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-blush border border-brand-pink/50 text-xs font-medium text-brand-slate">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Standar K3: Aktif & Terpantau</span>
+          </div>
+          <div onclick="navigateTo('profile')" class="flex items-center gap-2.5 cursor-pointer p-1.5 pr-3 rounded-full hover:bg-brand-blush transition border border-transparent hover:border-brand-pink/40">
+            <div class="w-9 h-9 rounded-full bg-brand-grey text-white font-bold text-xs flex items-center justify-center border-2 border-brand-pink">
+              AR
+            </div>
+            <div class="hidden sm:block text-left">
+              <p class="text-xs font-bold text-brand-slate leading-none">Suharti</p>
+              <p class="text-[11px] text-brand-grey mt-0.5">Direktur Operasional</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN DYNAMIC VIEWPORT -->
+      <main id="main-content" class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        <!-- Konten dirender dinamis oleh JavaScript -->
+      </main>
+
+      <!-- FOOTER -->
+      <footer class="bg-white border-t border-gray-200 px-6 py-4 text-xs text-brand-grey flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p>© 2026 <strong class="text-brand-slate">PT Primahagia Persada Mandiri</strong>. Jasa Konstruksi Kontraktor & Design and Build.</p>
+        <p>Email Resmi: <span class="text-brand-slate font-medium">ptprimahagiapersadamandiri@gmail.com</span></p>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI LOGOUT ==================== -->
+  <div id="logout-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 fade-in">
+      <div class="w-12 h-12 rounded-full bg-brand-blush text-brand-grey flex items-center justify-center text-xl mx-auto mb-4 border border-brand-pink">
+        <i class="fa-solid fa-right-from-bracket"></i>
+      </div>
+      <h3 class="font-display font-bold text-lg text-center text-brand-slate">Keluar dari Sistem?</h3>
+      <p class="text-xs text-center text-brand-grey mt-2 leading-relaxed">
+        Anda akan mengakhiri sesi manajerial pada portal <strong>PT Primahagia Persada Mandiri</strong>. Pastikan seluruh perubahan proyek telah tersimpan.
+      </p>
+      <div class="grid grid-cols-2 gap-3 mt-6">
+        <button onclick="closeLogoutModal()" class="py-2.5 px-4 rounded-xl border border-gray-300 text-xs font-semibold text-brand-grey hover:bg-gray-50 transition">
+          Batal
+        </button>
+        <button onclick="confirmLogout()" class="py-2.5 px-4 rounded-xl bg-brand-pink hover:bg-brand-pinkHover text-brand-slate text-xs font-bold transition shadow-xs">
+          Ya, Keluar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL FORM DINAMIS (TAMBAH DATA / DETAIL) ==================== -->
+  <div id="dynamic-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-gray-200 fade-in">
+      <div class="bg-brand-blush px-6 py-4 border-b border-brand-pink/40 flex items-center justify-between">
+        <h3 id="modal-title" class="font-display font-bold text-base text-brand-slate">Judul Modal</h3>
+        <button onclick="closeDynamicModal()" class="text-brand-grey hover:text-brand-slate p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 max-h-[80vh] overflow-y-auto">
+        <!-- Konten Modal Dinamis -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 bg-brand-slate text-white px-4 py-3 rounded-xl shadow-lg border-l-4 border-brand-pink text-xs font-medium fade-in">
+    <i class="fa-solid fa-circle-check text-brand-pink text-base"></i>
+    <span id="toast-message">Aksi berhasil dilakukan.</span>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC & DATA MOCKUP ==================== -->
+  <script>
+    // 1. STATE & DATA SIMULASI PERUSAHAAN
+    const state = {
+      currentMenu: 'profile',
+      suratTab: 'masuk',
+      karyawanFilter: 'Semua',
+      karyawanSearch: '',
+      userProfile: {
+        nama: 'Suharti',
+        nip: 'PPM-DIR-001',
+        jabatan: 'Direktur Operasional & Proyek',
+        divisi: 'Manajemen Eksekutif',
+        email: 'ptprimahagiapersadamandiri@gmail.com',
+        telepon: '+62 812-8890-4412',
+        lokasi: 'Kantor Pusat — DKI Jakarta',
+        sertifikasi: 'SKA Ahli Utama Manajemen Konstruksi (LPJK)'
+      },
+      companyInfo: {
+        nama: 'PT Primahagia Persada Mandiri',
+        bidang: 'Jasa Konstruksi, Kontraktor Umum & Design and Build',
+        kota: 'DKI Jakarta, Indonesia',
+        tanggalBerdiri: '14 Agustus 2021',
+        nib: '1408210045921',
+        sbu: 'BG001 - Konstruksi Gedung Hunian & Komersial',
+        slogan: 'Innovating Today For A Better Tomorrow',
+        visi: 'Menjadi perusahaan jasa konstruksi dan design and build berskala nasional yang unggul dalam kualitas, mengutamakan keselamatan kerja, dan menjadi pilihan utama konsumen.',
+        misi: [
+          {
+            judul: 'Efisiensi Kerja',
+            ikon: 'fa-gauge-high',
+            deskripsi: 'Mengoptimalkan proses perencanaan dan pembangunan melalui metode design and build untuk memangkas waktu serta menghindari pembengkakan anggaran.'
+          },
+          {
+            judul: 'Keselamatan & Kesehatan Kerja (K3)',
+            ikon: 'fa-shield-halved',
+            deskripsi: 'Menerapkan standar K3 (Keselamatan dan Kesehatan Kerja) yang ketat di setiap lingkungan proyek tanpa kompromi.'
+          },
+          {
+            judul: 'Sumber Daya Unggul',
+            ikon: 'fa-users-gear',
+            deskripsi: 'Meningkatkan kompetensi tim arsitek, insinyur, dan tenaga ahli secara berkala agar adaptif terhadap perkembangan teknologi konstruksi modern.'
+          },
+          {
+            judul: 'Integritas Bisnis',
+            ikon: 'fa-handshake',
+            deskripsi: 'Membangun hubungan jangka panjang yang kokoh dengan mitra, penyuplai, dan klien berasaskan kejujuran serta profesionalisme.'
+          }
+        ]
+      },
+      karyawan: [
+        { id: 'PPM-001', nama: 'Suharti', jabatan: 'Direktur Operasional', divisi: 'Manajemen', status: 'Aktif', proyek: 'Semua Proyek', kontak: '0812-8890-4412' },
+        { id: 'PPM-002', nama: 'Nadia Kusumawardhani, S.Ars', jabatan: 'Lead Architect', divisi: 'Arsitek & Design', status: 'Aktif', proyek: 'Cluster Botanica Residence', kontak: '0813-4421-9081' },
+        { id: 'PPM-003', nama: 'Bambang Sutrisno, ST', jabatan: 'Senior Project Manager', divisi: 'Konstruksi', status: 'Aktif', proyek: 'Gedung Kantor Graha Sudirman', kontak: '0857-1102-3345' },
+        { id: 'PPM-004', nama: 'Rizky Pratama, ST', jabatan: 'Site Engineer Sipil', divisi: 'Konstruksi', status: 'Aktif', proyek: 'Gudang Logistik Cikarang', kontak: '0821-7765-1120' },
+        { id: 'PPM-005', nama: 'Dian Puspitasari, SKM', jabatan: 'Koordinator Ahli K3 Konstruksi', divisi: 'Tim K3', status: 'Aktif', proyek: 'Inspeksi Lintas Proyek', kontak: '0819-3309-8871' },
+        { id: 'PPM-006', nama: 'Hendra Wijaya, SE', jabatan: 'Kepala Logistik & Pengadaan', divisi: 'Logistik', status: 'Cuti', proyek: 'Warehouse Pusat Jakarta', kontak: '0812-6650-2219' }
+      ],
+      proyek: [
+        {
+          id: 'PRJ-2026-01',
+          nama: 'Pembangunan Gedung Kantor Graha Sudirman (6 Lantai)',
+          klien: 'PT Cakrawala Investama Jakarta',
+          metode: 'Design & Build',
+          nilaiKontrak: 14500000000,
+          progress: 78,
+          targetSelesai: '30 November 2026',
+          statusK3: 'Zero Accident (Aman)',
+          pm: 'Bambang Sutrisno, ST',
+          lokasi: 'Jakarta Selatan'
+        },
+        {
+          id: 'PRJ-2026-02',
+          nama: 'Revitalisasi & Interior Showroom Otomotif Premium',
+          klien: 'PT Nusantara Motorindo',
+          metode: 'Design & Build',
+          nilaiKontrak: 6200000000,
+          progress: 92,
+          targetSelesai: '15 Oktober 2026',
+          statusK3: 'Zero Accident (Aman)',
+          pm: 'Nadia Kusumawardhani, S.Ars',
+          lokasi: 'Jakarta Utara'
+        },
+        {
+          id: 'PRJ-2026-03',
+          nama: 'Konstruksi Gudang Logistik Modern & Kantor Operasional',
+          klien: 'CV Logistik Cepat Nusantara',
+          metode: 'Kontraktor Utama',
+          nilaiKontrak: 9800000000,
+          progress: 45,
+          targetSelesai: '20 Februari 2027',
+          statusK3: 'Inspeksi Rutin Mingguan',
+          pm: 'Rizky Pratama, ST',
+          lokasi: 'Kawasan Industri Cikarang'
+        },
+        {
+          id: 'PRJ-2026-04',
+          nama: 'Perencanaan & Pembangunan Cluster Botanica Residence (18 Unit)',
+          klien: 'PT Megah Properti Sejahtera',
+          metode: 'Design & Build',
+          nilaiKontrak: 18400000000,
+          progress: 30,
+          targetSelesai: '10 Mei 2027',
+          statusK3: 'Zero Accident (Aman)',
+          pm: 'Bambang Sutrisno, ST',
+          lokasi: 'Jakarta Timur'
+        }
+      ],
+      suratMasuk: [
+        { no: '042/EXT-CIJ/IX/2026', tanggal: '02 Des 2026', pengirim: 'PT Cakrawala Investama Jakarta', perihal: 'Surat Perintah Kerja (SPK) Tambahan Pekerjaan Fasad Kaca', status: 'Didisposisi ke PM' },
+        { no: '118/DISNAKER-K3/2026', tanggal: '28 Nov 2026', pengirim: 'Suku Dinas Tenaga Kerja Jakarta Selatan', perihal: 'Jadwal Audit Penerapan Standar K3 Proyek Gedung Bertingkat', status: 'Diterima Tim K3' },
+        { no: '089/SUP-BAJA/XI/2026', tanggal: '24 Nov 2026', pengirim: 'PT Krakatau Steel Niaga', perihal: 'Penawaran Harga & Jadwal Pengiriman Baja WF Tahap III', status: 'Menunggu Persetujuan' }
+      ],
+      suratKeluar: [
+        { no: '015/PPM-DIR/XII/2026', tanggal: '04 Des 2026', tujuan: 'PT Nusantara Motorindo', perihal: 'Berita Acara Serah Terima Pekerjaan (BAST-1) & Invoice Termin IV', status: 'Terkirim' },
+        { no: '014/PPM-K3/XI/2026', tanggal: '29 Nov 2026', tujuan: 'Seluruh Kepala Proyek Lapangan', perihal: 'Instruksi Kerja Wajib Penggunaan APD Lengkap & Pengamanan Scaffolding', status: 'Berlaku Aktif' },
+        { no: '013/PPM-ENG/XI/2026', tanggal: '20 Nov 2026', tujuan: 'PT Megah Properti Sejahtera', perihal: 'Pengajuan Gambar Kerja (Shop Drawing) & Persetujuan Material Arsitektur', status: 'Disetujui Klien' }
+      ],
+      keuangan: {
+        pemasukanTermin: 31450000000,
+        pengeluaranProyek: 24180000000,
+        saldoKas: 7270000000,
+        rabVsRealisasi: [
+          { proyek: 'Graha Sudirman', rab: 11200, realisasi: 8650 },
+          { proyek: 'Showroom Otomotif', rab: 4800, realisasi: 4410 },
+          { proyek: 'Gudang Cikarang', rab: 7600, realisasi: 3520 },
+          { proyek: 'Botanica Residence', rab: 14200, realisasi: 4300 }
+        ],
+        transaksi: [
+          { tanggal: '04 Des 2026', kode: 'TRX-882', keterangan: 'Pencairan Termin III Proyek Graha Sudirman', kategori: 'Pemasukan Termin', nominal: 3625000000, tipe: 'masuk' },
+          { tanggal: '01 Des 2026', kode: 'TRX-881', keterangan: 'Pembayaran Beton Ready Mix K-350 & Besi Ulir (PT Semen Indonesia)', kategori: 'Material Konstruksi', nominal: 840000000, tipe: 'keluar' },
+          { tanggal: '28 Nov 2026', kode: 'TRX-880', keterangan: 'Pengadaan Perlengkapan Safety & Helm K3 Standar SNI', kategori: 'Operasional K3', nominal: 48500000, tipe: 'keluar' },
+          { tanggal: '25 Nov 2026', kode: 'TRX-879', keterangan: 'Pembayaran Upah Mandor & Tenaga Ahli Lapangan Periode Nov', kategori: 'Upah Tenaga Kerja', nominal: 615000000, tipe: 'keluar' },
+          { tanggal: '18 Nov 2026', kode: 'TRX-878', keterangan: 'Pencairan Uang Muka (DP 20%) Cluster Botanica Residence', kategori: 'Pemasukan Termin', nominal: 3680000000, tipe: 'masuk' }
+        ]
+      }
+    };
+
+    // Helper Format Rupiah
+    function formatRupiah(angka) {
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+      }).format(angka);
+    }
+
+    // Helper Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // 2. NAVIGASI SIDEBAR & RESPONSIVE TOGGLE
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function navigateTo(menu) {
+      state.currentMenu = menu;
+
+      // Tutup sidebar otomatis di layar mobile setelah klik
+      if (window.innerWidth < 1024) {
+        const sidebar = document.getElementById('sidebar');
+        if (!sidebar.classList.contains('-translate-x-full')) {
+          toggleSidebar();
+        }
+      }
+
+      // Update style active menu pada sidebar
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isActive = btn.dataset.menu === menu;
+        if (isActive) {
+          btn.className = 'nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-bold bg-brand-pink text-brand-slate shadow-sm transition-all';
+        } else {
+          btn.className = 'nav-item w-full flex items-center gap-3.5 px-3.5 py-3 rounded-xl text-sm font-medium text-white/85 hover:bg-white/10 hover:text-white transition-all';
+        }
+      });
+
+      // Update Header Title & Render Konten
+      const titles = {
+        profile: ['Profile Pengguna & Perusahaan', 'Identitas Eksekutif, Visi Misi & Legalitas PT Primahagia Persada Mandiri'],
+        karyawan: ['Manajemen Data Karyawan', 'Direktori Arsitek, Insinyur Sipil, Project Manager & Tim K3'],
+        proyek: ['Monitoring Proyek Konstruksi', 'Pengendalian Progres Fisik, Kontrak Design & Build, dan Kepatuhan K3'],
+        surat: ['Administrasi Surat-Menyurat', 'Arsip Digital Surat Masuk, Surat Keluar, SPK & Berita Acara Proyek'],
+        keuangan: ['Keuangan & Anggaran Perusahaan', 'Laporan Arus Kas, Termin Proyek, dan Analisis RAB vs Realisasi']
+      };
+
+      document.getElementById('page-title').textContent = titles[menu][0];
+      document.getElementById('page-subtitle').textContent = titles[menu][1];
+
+      const main = document.getElementById('main-content');
+      main.innerHTML = '';
+
+      if (menu === 'profile') renderProfile(main);
+      if (menu === 'karyawan') renderKaryawan(main);
+      if (menu === 'proyek') renderProyek(main);
+      if (menu === 'surat') renderSurat(main);
+      if (menu === 'keuangan') renderKeuangan(main);
+    }
+
+    // 3. RENDER HALAMAN 1: PROFILE PENGGUNA & IDENTITAS PERUSAHAAN
+    function renderProfile(container) {
+      const u = state.userProfile;
+      const c = state.companyInfo;
+
+      container.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- Banner Hero Identitas Perusahaan -->
+          <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-xs">
+            <div class="bg-gradient-to-r from-brand-grey via-brand-greyDark to-brand-slate p-6 sm:p-8 text-white relative overflow-hidden">
+              <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="flex items-start sm:items-center gap-4">
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-brand-blush p-2 shrink-0 border-2 border-brand-pink shadow-md">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M44 46L52 39V52L44 54V46Z" fill="#6B6E70"/>
+                      <path d="M56 26L66 17V49L56 51V26Z" fill="#6B6E70"/>
+                      <path d="M74 28L84 36V66L74 58V28Z" fill="#F4B6C2"/>
+                      <rect x="76.5" y="42" width="1.8" height="16" fill="white"/>
+                      <rect x="80" y="44" width="1.8" height="16" fill="white"/>
+                      <path d="M87 52L93 58V76L87 70V52Z" fill="#F4B6C2"/>
+                      <path d="M22 76L40 57L68 51L50 76H22Z" fill="#F4B6C2"/>
+                      <path d="M31 80H35V106L31 108V80Z" fill="#F4B6C2"/>
+                      <path d="M39 80H65L47 104L39 106V80Z" fill="#6B6E70"/>
+                      <path d="M69 52L96 78L75 76L92 91L79 93L98 108L69 104V52Z" fill="#6B6E70"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="inline-block px-3 py-1 rounded-full bg-brand-pink text-brand-slate text-[11px] font-bold uppercase tracking-wider mb-2">
+                      Company Profile & Akun Aktif
+                    </span>
+                    <h3 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight">${c.nama}</h3>
+                    <p class="text-brand-pink text-xs sm:text-sm font-medium mt-1">"${c.slogan}"</p>
+                  </div>
+                </div>
+                <button onclick="openEditProfileModal()"
+                  class="self-start md:self-center px-4 py-2.5 rounded-xl bg-brand-pink hover:bg-brand-pinkHover text-brand-slate text-xs font-bold transition flex items-center gap-2 shadow-sm">
+                  <i class="fa-solid fa-pen-to-square"></i>
+                  <span>Edit Profil Pengguna</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Grid Profil Pengguna & Legalitas Perusahaan -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-gray-200">
+              <!-- Kolom Kiri: Data Pengguna Login -->
+              <div class="p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-5">
+                  <h4 class="font-display font-bold text-base text-brand-slate flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-pink"></span>
+                    Informasi Pengguna Login
+                  </h4>
+                  <span class="text-xs px-2.5 py-1 rounded-lg bg-brand-blush text-brand-grey font-semibold border border-brand-pink/40">${u.nip}</span>
+                </div>
+                <div class="space-y-3.5 text-sm">
+                  <div class="flex justify-between py-2 border-b border-gray-100">
+                    <span class="text-brand-grey">Nama Lengkap</span>
+                    <span class="font-semibold text-brand-slate">${u.nama}</span>
+                  </div>
+                  <div class="flex justify-between py-2 border-b border-gray-100">
+                    <span class="text-brand-grey">Jabatan Struktural</span>
+                    <span class="font-semibold text-brand-slate">${u.jabatan}</span>
+                  </div>
+                  <div class="flex justify-between py-2 border-b border-gray-100">
+                    <span class="text-brand-grey">Sertifikasi Keahlian</span>
+                    <span class="font-semibold text-brand-slate text-right">${u.sertifikasi}</span>
+                  </div>
+                  <div class="flex justify-between py-2 border-b border-gray-100">
+                    <span class="text-brand-grey">Kontak Telepon</span>
+                    <span class="font-semibold text-brand-slate">${u.telepon}</span>
+                  </div>
+                  <div class="flex justify-between py-2">
+                    <span class="text-brand-grey">Email Korespondensi</span>
+                    <span class="font-semibold text-brand-slate">${u.email}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kolom Kanan: Tentang & Legalitas Perusahaan -->
+              <div class="p-6 sm:p-8 bg-brand-blush/40">
+                <div class="flex items-center justify-between mb-5">
+                  <h4 class="font-display font-bold text-base text-brand-slate flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-grey"></span>
+                    About The Company & Legalitas
+                  </h4>
+                  <span class="text-xs px-2.5 py-1 rounded-lg bg-white text-brand-slate font-semibold border border-gray-200">DKI Jakarta</span>
+                </div>
+                <p class="text-xs sm:text-sm text-brand-grey leading-relaxed mb-4">
+                  <strong class="text-brand-slate">${c.nama}</strong> merupakan perusahaan jasa konstruksi yang didirikan di Kota Jakarta pada tanggal <strong>${c.tanggalBerdiri}</strong>. Perusahaan ini bergerak secara profesional di bidang <strong>kontraktor umum dan design and build</strong>.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="bg-white p-3.5 rounded-xl border border-brand-pink/40">
+                    <span class="text-brand-grey block">Nomor Induk Berusaha (NIB)</span>
+                    <strong class="text-brand-slate text-sm mt-0.5 block">${c.nib}</strong>
+                  </div>
+                  <div class="bg-white p-3.5 rounded-xl border border-brand-pink/40">
+                    <span class="text-brand-grey block">Klasifikasi SBU Jasa Konstruksi</span>
+                    <strong class="text-brand-slate text-sm mt-0.5 block">${c.sbu}</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Visi & 4 Pilar Misi Perusahaan (Sesuai Dokumen Company Profile) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Kartu Visi -->
+            <div class="bg-brand-blush rounded-2xl p-6 sm:p-7 border border-brand-pink/60 flex flex-col justify-between">
+              <div>
+                <div class="w-11 h-11 rounded-xl bg-brand-pink text-brand-slate flex items-center justify-center text-lg mb-4 shadow-xs">
+                  <i class="fa-solid fa-eye"></i>
+                </div>
+                <h4 class="font-display font-extrabold text-lg text-brand-slate uppercase tracking-wide">Our Vision</h4>
+                <p class="text-sm text-brand-slate/90 leading-relaxed mt-3 font-medium">
+                  "${c.visi}"
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-brand-pink/40 flex items-center gap-2 text-xs font-semibold text-brand-grey">
+                <i class="fa-solid fa-award text-brand-slate"></i>
+                <span>Komitmen Kualitas & Standar Nasional</span>
+              </div>
+            </div>
+
+            <!-- Kartu 4 Pilar Misi -->
+            <div class="lg:col-span-2 bg-white rounded-2xl p-6 sm:p-7 border border-gray-200 shadow-xs">
+              <div class="flex items-center justify-between mb-5">
+                <h4 class="font-display font-extrabold text-lg text-brand-slate uppercase tracking-wide">Our Mission (4 Pilar Utama)</h4>
+                <span class="text-xs text-brand-grey font-medium">Pedoman Operasional</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${c.misi.map(item => `
+                  <div class="p-4 rounded-xl bg-brand-surface hover:bg-brand-blush/60 border border-gray-200 hover:border-brand-pink transition">
+                    <div class="flex items-center gap-3 mb-2">
+                      <div class="w-8 h-8 rounded-lg bg-brand-grey text-white flex items-center justify-center text-xs shrink-0">
+                        <i class="fa-solid ${item.ikon}"></i>
+                      </div>
+                      <h5 class="font-bold text-sm text-brand-slate">${item.judul}</h5>
+                    </div>
+                    <p class="text-xs text-brand-grey leading-relaxed">${item.deskripsi}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 4. RENDER HALAMAN 2: DATA KARYAWAN
+    function renderKaryawan(container) {
+      const divisiList = ['Semua', 'Manajemen', 'Arsitek & Design', 'Konstruksi', 'Tim K3', 'Logistik'];
+
+      const filtered = state.karyawan.filter(k => {
+        const matchDivisi = state.karyawanFilter === 'Semua' || k.divisi === state.karyawanFilter;
+        const matchSearch = k.nama.toLowerCase().includes(state.karyawanSearch.toLowerCase()) ||
+                            k.jabatan.toLowerCase().includes(state.karyawanSearch.toLowerCase());
+        return matchDivisi && matchSearch;
+      });
+
+      container.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- KPI Ringkas SDM -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-gray-200">
+              <span class="text-xs text-brand-grey font-medium">Total Tenaga Ahli & Staf</span>
+              <div class="flex items-end justify-between mt-2">
+                <strong class="font-display text-2xl font-extrabold text-brand-slate">${state.karyawan.length} Orang</strong>
+                <span class="w-8 h-8 rounded-lg bg-brand-blush text-brand-slate flex items-center justify-center text-xs"><i class="fa-solid fa-users"></i></span>
+              </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-200">
+              <span class="text-xs text-brand-grey font-medium">Arsitek & Engineer</span>
+              <div class="flex items-end justify-between mt-2">
+                <strong class="font-display text-2xl font-extrabold text-brand-slate">${state.karyawan.filter(k => k.divisi === 'Arsitek & Design' || k.divisi === 'Konstruksi').length} Orang</strong>
+                <span class="w-8 h-8 rounded-lg bg-brand-blush text-brand-slate flex items-center justify-center text-xs"><i class="fa-solid fa-compass-drafting"></i></span>
+              </div>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-gray-200">
+              <span class="text-xs text-brand-grey font-medium">Personel Ahli K3</span>
+              <div class="flex items-end justify-between mt-2">
+                <strong class="font-display text-2xl font-extrabold text-brand-slate">${state.karyawan.filter(k => k.divisi === 'Tim K3').length} Orang</strong>
+                <span class="w-8 h-8 rounded-lg bg-brand-blush text-brand-slate flex items-center justify-center text-xs"><i class="fa-solid fa-helmet-safety"></i></span>
+              </div>
+            </div>
+            <div class="bg-brand-blush p-5 rounded-2xl border border-brand-pink/60">
+              <span class="text-xs text-brand-slate font-semibold">Kesiapan Lapangan</span>
+              <div class="flex items-end justify-between mt-2">
+                <strong class="font-display text-2xl font-extrabold text-brand-slate">96% Aktif</strong>
+                <span class="w-8 h-8 rounded-lg bg-brand-pink text-brand-slate flex items-center justify-center text-xs"><i class="fa-solid fa-check-double"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter & Tombol Tambah Karyawan -->
+          <div class="bg-white p-5 rounded-2xl border border-gray-200 shadow-xs space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="relative flex-1 max-w-md">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-grey text-xs"></i>
+                <input type="text" placeholder="Cari nama karyawan atau jabatan..." value="${state.karyawanSearch}"
+                  oninput="state.karyawanSearch = this.value; renderKaryawan(document.getElementById('main-content'))"
+                  class="w-full pl-9 pr-4 py-2.5 text-xs bg-brand-surface border border-gray-300 rounded-xl focus:outline-none focus:border-brand-pink" />
+              </div>
+              <button onclick="openAddKaryawanModal()"
+                class="px-4 py-2.5 rounded-xl bg-brand-pink hover:bg-brand-pinkHover text-brand-slate text-xs font-bold transition flex items-center justify-center gap-2 shadow-xs">
+                <i class="fa-solid fa-user-plus"></i>
+                <span>Tambah Karyawan Baru</span>
+              </button>
+            </div>
+
+            <!-- Filter Pills Divisi -->
+            <div class="flex flex-wrap gap-2">
+              ${divisiList.map(div => `
+                <button onclick="state.karyawanFilter = '${div}'; renderKaryawan(document.getElementById('main-content'))"
+                  class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition ${
+                    state.karyawanFilter === div
+                      ? 'bg-brand-grey text-white'
+                      : 'bg-brand-surface text-brand-grey hover:bg-brand-blush hover:text-brand-slate border border-gray-200'
+                  }">
+                  ${div}
+                </button>
+              `).join('')}
+            </div>
+
+            <!-- Tabel Data Karyawan -->
+            <div class="overflow-x-auto pt-2">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-brand-grey text-white text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-4 rounded-tl-xl">ID & Nama Karyawan</th>
+                    <th class="py-3.5 px-4">Jabatan</th>
+                    <th class="py-3.5 px-4">Divisi</th>
+                    <th class="py-3.5 px-4">Penugasan Proyek</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 rounded-tr-xl text-right">Kontak</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 text-xs">
+                  ${filtered.length === 0 ? `
+                    <tr><td colspan="6" class="py-8 text-center text-brand-grey">Tidak ada data karyawan yang sesuai filter.</td></tr>
+                  ` : filtered.map(k => `
+                    <tr class="hover:bg-brand-blush/60 transition">
+                      <td class="py-3.5 px-4">
+                        <span class="font-bold text-brand-slate block">${k.nama}</span>
+                        <span class="text-[11px] text-brand-grey">${k.id}</span>
+                      </td>
+                      <td class="py-3.5 px-4 font-medium text-brand-slate">${k.jabatan}</td>
+                      <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-brand-surface border border-gray-200 font-semibold text-brand-grey">${k.divisi}</span>
+                      </td>
+                      <td class="py-3.5 px-4 text-brand-grey">${k.proyek}</td>
+                      <td class="py-3.5 px-4">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold ${
+                          k.status === 'Aktif' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-amber-700 border border-amber-200'
+                        }">
+                          <span class="w-1.5 h-1.5 rounded-full ${k.status === 'Aktif' ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
+                          ${k.status}
+                        </span>
+                      </td>
+                      <td class="py-3.5 px-4 text-right font-mono text-brand-slate">${k.kontak}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. RENDER HALAMAN 3: DAFTAR PROYEK KONSTRUKSI
+    function renderProyek(container) {
+      const totalKontrak = state.proyek.reduce((acc, p) => acc + p.nilaiKontrak, 0);
+      const rataProgress = Math.round(state.proyek.reduce((acc, p) => acc + p.progress, 0) / state.proyek.length);
+
+      container.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- Header Ringkasan Proyek -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-gray-200 shadow-xs">
+            <div class="flex flex-wrap items-center gap-6">
+              <div>
+                <span class="text-xs text-brand-grey block">Total Portofolio Aktif</span>
+                <strong class="font-display text-xl font-extrabold text-brand-slate">${state.proyek.length} Proyek</strong>
+              </div>
+              <div class="h-8 w-px bg-gray-200 hidden sm:block"></div>
+              <div>
+                <span class="text-xs text-brand-grey block">Akumulasi Nilai Kontrak</span>
+                <strong class="font-display text-xl font-extrabold text-brand-slate">${formatRupiah(totalKontrak)}</strong>
+              </div>
+              <div class="h-8 w-px bg-gray-200 hidden sm:block"></div>
+              <div>
+                <span class="text-xs text-brand-grey block">Rata-Rata Progres Fisik</span>
+                <strong class="font-display text-xl font-extrabold text-brand-slate">${rataProgress}%</strong>
+              </div>
+            </div>
+
+            <button onclick="openAddProyekModal()"
+              class="px-4 py-2.5 rounded-xl bg-brand-pink hover:bg-brand-pinkHover text-brand-slate text-xs font-bold transition flex items-center justify-center gap-2 shadow-xs shrink-0">
+              <i class="fa-solid fa-plus"></i>
+              <span>Tambah Proyek Baru</span>
+            </button>
+          </div>
+
+          <!-- Grid Kartu Proyek Konstruksi -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            ${state.proyek.map((p, idx) => `
+              <div class="bg-white rounded-2xl border border-gray-200 hover:border-brand-pink p-6 shadow-xs transition flex flex-col justify-between">
+                <div>
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <span class="px-3 py-1 rounded-lg bg-brand-blush text-brand-slate text-[11px] font-bold border border-brand-pink/50">
+                      ${p.id} • ${p.metode}
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                      <i class="fa-solid fa-shield-check"></i> ${p.statusK3}
+                    </span>
+                  </div>
+
+                  <h4 class="font-display font-bold text-base text-brand-slate leading-snug mb-1">${p.nama}</h4>
+                  <p class="text-xs text-brand-grey mb-4"><i class="fa-solid fa-building mr-1.5"></i>Klien: <strong class="text-brand-slate">${p.klien}</strong> (${p.lokasi})</p>
+
+                  <!-- Progress Bar Fisik Warna Pastel Pink #F4B6C2 -->
+                  <div class="bg-brand-surface p-4 rounded-xl border border-gray-100 mb-4">
+                    <div class="flex justify-between items-center text-xs mb-2">
+                      <span class="font-semibold text-brand-grey">Realisasi Progres Fisik</span>
+                      <span class="font-display font-extrabold text-brand-slate text-sm">${p.progress}%</span>
+                    </div>
+                    <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-brand-pink rounded-full transition-all duration-500" style="width: ${p.progress}%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-4 border-t border-gray-100 flex items-center justify-between text-xs">
+                  <div>
+                    <span class="text-brand-grey block">Nilai Kontrak</span>
+                    <strong class="font-bold text-brand-slate text-sm">${formatRupiah(p.nilaiKontrak)}</strong>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-brand-grey block">Target Serah Terima</span>
+                    <strong class="font-semibold text-brand-slate">${p.targetSelesai}</strong>
+                  </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-dashed border-gray-200 flex items-center justify-between">
+                  <span class="text-[11px] text-brand-grey">PM: <strong class="text-brand-slate">${p.pm}</strong></span>
+                  <button onclick="openDetailProyekModal(${idx})"
+                    class="text-xs font-bold text-brand-slate bg-brand-blush hover:bg-brand-pink px-3.5 py-1.5 rounded-lg transition">
+                    Detail & Update Progres →
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // 6. RENDER HALAMAN 4: SURAT-SURAT (SURAT MASUK & KELUAR)
+    function renderSurat(container) {
+      const isMasuk = state.suratTab === 'masuk';
+      const listData = isMasuk ? state.suratMasuk : state.suratKeluar;
+
+      container.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <div class="bg-white rounded-2xl border border-gray-200 p-6 shadow-xs">
+            <!-- Tab Switcher & Tombol Tambah Surat -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gray-200">
+              <div class="inline-flex p-1 rounded-xl bg-brand-surface border border-gray-200 self-start">
+                <button onclick="state.suratTab = 'masuk'; renderSurat(document.getElementById('main-content'))"
+                  class="px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
+                    isMasuk ? 'bg-brand-pink text-brand-slate shadow-xs' : 'text-brand-grey hover:text-brand-slate'
+                  }">
+                  <i class="fa-solid fa-inbox"></i>
+                  <span>Surat Masuk (${state.suratMasuk.length})</span>
+                </button>
+                <button onclick="state.suratTab = 'keluar'; renderSurat(document.getElementById('main-content'))"
+                  class="px-4 py-2 rounded-lg text-xs font-bold transition flex items-center gap-2 ${
+                    !isMasuk ? 'bg-brand-pink text-brand-slate shadow-xs' : 'text-brand-grey hover:text-brand-slate'
+                  }">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span>Surat Keluar (${state.suratKeluar.length})</span>
+                </button>
+              </div>
+
+              <button onclick="openAddSuratModal()"
+                class="px-4 py-2.5 rounded-xl bg-brand-grey hover:bg-brand-greyDark text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-xs">
+                <i class="fa-solid fa-file-circle-plus text-brand-pink"></i>
+                <span>Catat ${isMasuk ? 'Surat Masuk' : 'Surat Keluar'}</span>
+              </button>
+            </div>
+
+            <!-- Tabel Arsip Surat -->
+            <div class="overflow-x-auto mt-5">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-brand-grey text-white text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-4 rounded-tl-xl">Nomor Surat</th>
+                    <th class="py-3.5 px-4">Tanggal</th>
+                    <th class="py-3.5 px-4">${isMasuk ? 'Instansi Pengirim' : 'Tujuan Penerima'}</th>
+                    <th class="py-3.5 px-4">Perihal Dokumen</th>
+                    <th class="py-3.5 px-4 rounded-tr-xl">Status Disposisi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 text-xs">
+                  ${listData.map(s => `
+                    <tr class="hover:bg-brand-blush/60 transition">
+                      <td class="py-3.5 px-4 font-mono font-bold text-brand-slate whitespace-nowrap">${s.no}</td>
+                      <td class="py-3.5 px-4 text-brand-grey whitespace-nowrap">${s.tanggal}</td>
+                      <td class="py-3.5 px-4 font-semibold text-brand-slate">${isMasuk ? s.pengirim : s.tujuan}</td>
+                      <td class="py-3.5 px-4 text-brand-slate leading-relaxed">${s.perihal}</td>
+                      <td class="py-3.5 px-4 whitespace-nowrap">
+                        <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-brand-blush text-brand-slate border border-brand-pink/60">
+                          ${s.status}
+                        </span>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 7. RENDER HALAMAN 5: KEUANGAN PERUSAHAAN
+    function renderKeuangan(container) {
+      const k = state.keuangan;
+      const maxVal = Math.max(...k.rabVsRealisasi.map(item => Math.max(item.rab, item.realisasi)));
+
+      container.innerHTML = `
+        <div class="space-y-6 fade-in">
+          <!-- 3 Kartu KPI Keuangan Utama -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-brand-grey uppercase tracking-wider">Pemasukan Termin Proyek</span>
+                <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-arrow-trend-up"></i></span>
+              </div>
+              <strong class="font-display text-2xl font-extrabold text-brand-slate block mt-3">${formatRupiah(k.pemasukanTermin)}</strong>
+              <span class="text-[11px] text-emerald-600 font-medium mt-1 block">+14.2% dari kuartal sebelumnya</span>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-brand-grey uppercase tracking-wider">Pengeluaran Material & Upah</span>
+                <span class="w-9 h-9 rounded-xl bg-brand-blush text-brand-grey flex items-center justify-center"><i class="fa-solid fa-trowel-bricks"></i></span>
+              </div>
+              <strong class="font-display text-2xl font-extrabold text-brand-slate block mt-3">${formatRupiah(k.pengeluaranProyek)}</strong>
+              <span class="text-[11px] text-brand-grey font-medium mt-1 block">Terkendali di bawah pagu RAB</span>
+            </div>
+
+            <div class="bg-brand-blush p-6 rounded-2xl border border-brand-pink shadow-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-brand-slate uppercase tracking-wider">Saldo Kas Operasional</span>
+                <span class="w-9 h-9 rounded-xl bg-brand-pink text-brand-slate flex items-center justify-center"><i class="fa-solid fa-wallet"></i></span>
+              </div>
+              <strong class="font-display text-2xl font-extrabold text-brand-slate block mt-3">${formatRupiah(k.saldoKas)}</strong>
+              <span class="text-[11px] text-brand-slate/80 font-medium mt-1 block">Likuiditas siap untuk belanja proyek</span>
+            </div>
+          </div>
+
+          <!-- Grafik Perbandingan RAB vs Realisasi (Dalam Juta Rupiah) -->
+          <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+              <div>
+                <h4 class="font-display font-bold text-base text-brand-slate">Analisis Efisiensi Anggaran: RAB vs Realisasi Biaya</h4>
+                <p class="text-xs text-brand-grey">Perbandingan rencana anggaran belanja (RAB) dengan pengeluaran aktual per proyek (dalam Juta Rupiah)</p>
+              </div>
+              <div class="flex items-center gap-4 text-xs font-semibold">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-brand-grey inline-block"></span> Pagu RAB</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-brand-pink inline-block"></span> Realisasi Aktual</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-2">
+              ${k.rabVsRealisasi.map(item => {
+                const rabPct = Math.round((item.rab / maxVal) * 100);
+                const realPct = Math.round((item.realisasi / maxVal) * 100);
+                const efisiensi = Math.round(((item.rab - item.realisasi) / item.rab) * 100);
+                return `
+                  <div class="bg-brand-surface p-4 rounded-xl border border-gray-200 flex flex-col justify-between">
+                    <div class="h-44 flex items-end justify-center gap-4 pb-3 border-b border-gray-200">
+                      <div class="flex flex-col items-center gap-1 w-12">
+                        <span class="text-[10px] font-bold text-brand-grey">Rp${item.rab}Jt</span>
+                        <div class="w-full bg-brand-grey rounded-t-lg transition-all duration-500" style="height: ${rabPct * 1.2}px"></div>
+                      </div>
+                      <div class="flex flex-col items-center gap-1 w-12">
+                        <span class="text-[10px] font-bold text-brand-slate">Rp${item.realisasi}Jt</span>
+                        <div class="w-full bg-brand-pink rounded-t-lg transition-all duration-500" style="height: ${realPct * 1.2}px"></div>
+                      </div>
+                    </div>
+                    <div class="pt-3 text-center">
+                      <strong class="text-xs font-bold text-brand-slate block">${item.proyek}</strong>
+                      <span class="text-[11px] text-emerald-700 font-semibold">Sisa Pagu: ${efisiensi}%</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Tabel Riwayat Transaksi Keuangan -->
+          <div class="bg-white p-6 rounded-2xl border border-gray-200 shadow-xs">
+            <h4 class="font-display font-bold text-base text-brand-slate mb-4">Riwayat Arus Kas & Transaksi Proyek Terbaru</h4>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-brand-grey text-white text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-4 rounded-tl-xl">Kode & Tanggal</th>
+                    <th class="py-3.5 px-4">Keterangan Transaksi</th>
+                    <th class="py-3.5 px-4">Kategori</th>
+                    <th class="py-3.5 px-4 rounded-tr-xl text-right">Nominal</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-200 text-xs">
+                  ${k.transaksi.map(t => `
+                    <tr class="hover:bg-brand-blush/60 transition">
+                      <td class="py-3.5 px-4 whitespace-nowrap">
+                        <strong class="font-mono text-brand-slate block">${t.kode}</strong>
+                        <span class="text-[11px] text-brand-grey">${t.tanggal}</span>
+                      </td>
+                      <td class="py-3.5 px-4 font-medium text-brand-slate">${t.keterangan}</td>
+                      <td class="py-3.5 px-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-brand-surface border border-gray-200 text-brand-grey font-semibold">${t.kategori}</span>
+                      </td>
+                      <td class="py-3.5 px-4 text-right font-bold whitespace-nowrap ${t.tipe === 'masuk' ? 'text-emerald-600' : 'text-brand-slate'}">
+                        ${t.tipe === 'masuk' ? '+' : '-'} ${formatRupiah(t.nominal)}
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 8. MODAL INTERAKTIF (TAMBAH KARYAWAN, PROYEK, SURAT, DETAIL PROYEK, EDIT PROFIL)
+    function openDynamicModal(title, htmlContent) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      document.getElementById('dynamic-modal').classList.remove('hidden');
+    }
+
+    function closeDynamicModal() {
+      document.getElementById('dynamic-modal').classList.add('hidden');
+    }
+
+    function openEditProfileModal() {
+      const u = state.userProfile;
+      openDynamicModal('Edit Profil Pengguna', `
+        <form onsubmit="saveProfile(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Nama Lengkap & Gelar</label>
+            <input type="text" id="edit-nama" value="${u.nama}" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Jabatan Struktural</label>
+            <input type="text" id="edit-jabatan" value="${u.jabatan}" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Nomor Telepon</label>
+            <input type="text" id="edit-telp" value="${u.telepon}" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeDynamicModal()" class="px-4 py-2 rounded-xl border border-gray-300 font-semibold">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-brand-pink font-bold text-brand-slate">Simpan Perubahan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.userProfile.nama = document.getElementById('edit-nama').value;
+      state.userProfile.jabatan = document.getElementById('edit-jabatan').value;
+      state.userProfile.telepon = document.getElementById('edit-telp').value;
+      closeDynamicModal();
+      renderProfile(document.getElementById('main-content'));
+      showToast('Profil pengguna berhasil diperbarui.');
+    }
+
+    function openAddKaryawanModal() {
+      openDynamicModal('Tambah Data Karyawan Konstruksi', `
+        <form onsubmit="saveKaryawan(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Nama Lengkap & Gelar</label>
+            <input type="text" id="kar-nama" placeholder="Contoh: Rian Hidayat, ST" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-brand-grey mb-1">Jabatan</label>
+              <input type="text" id="kar-jabatan" placeholder="Contoh: Quantity Surveyor" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-semibold text-brand-grey mb-1">Divisi</label>
+              <select id="kar-divisi" class="w-full p-2.5 border border-gray-300 rounded-xl bg-white">
+                <option value="Konstruksi">Konstruksi</option>
+                <option value="Arsitek & Design">Arsitek & Design</option>
+                <option value="Tim K3">Tim K3</option>
+                <option value="Logistik">Logistik</option>
+                <option value="Manajemen">Manajemen</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Penugasan Proyek</label>
+            <input type="text" id="kar-proyek" placeholder="Contoh: Gedung Kantor Graha Sudirman" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Nomor Kontak</label>
+            <input type="text" id="kar-kontak" placeholder="0812-XXXX-XXXX" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeDynamicModal()" class="px-4 py-2 rounded-xl border border-gray-300 font-semibold">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-brand-pink font-bold text-brand-slate">Simpan Karyawan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveKaryawan(e) {
+      e.preventDefault();
+      const newId = 'PPM-00' + (state.karyawan.length + 1);
+      state.karyawan.unshift({
+        id: newId,
+        nama: document.getElementById('kar-nama').value,
+        jabatan: document.getElementById('kar-jabatan').value,
+        divisi: document.getElementById('kar-divisi').value,
+        status: 'Aktif',
+        proyek: document.getElementById('kar-proyek').value,
+        kontak: document.getElementById('kar-kontak').value
+      });
+      closeDynamicModal();
+      renderKaryawan(document.getElementById('main-content'));
+      showToast('Karyawan baru berhasil ditambahkan ke direktori.');
+    }
+
+    function openAddProyekModal() {
+      openDynamicModal('Tambah Proyek Konstruksi Baru', `
+        <form onsubmit="saveProyek(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Nama Proyek</label>
+            <input type="text" id="prj-nama" placeholder="Contoh: Pembangunan Klinik Utama Jakarta" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-brand-grey mb-1">Nama Klien</label>
+              <input type="text" id="prj-klien" placeholder="PT Sehat Sentosa" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-semibold text-brand-grey mb-1">Metode Pelaksanaan</label>
+              <select id="prj-metode" class="w-full p-2.5 border border-gray-300 rounded-xl bg-white">
+                <option value="Design & Build">Design & Build</option>
+                <option value="Kontraktor Utama">Kontraktor Utama</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-brand-grey mb-1">Nilai Kontrak (Rp)</label>
+              <input type="number" id="prj-nilai" placeholder="5000000000" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+            </div>
+            <div>
+              <label class="block font-semibold text-brand-grey mb-1">Target Selesai</label>
+              <input type="text" id="prj-target" placeholder="30 Juni 2027" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Lokasi Proyek</label>
+            <input type="text" id="prj-lokasi" placeholder="Jakarta Barat" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeDynamicModal()" class="px-4 py-2 rounded-xl border border-gray-300 font-semibold">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-brand-pink font-bold text-brand-slate">Simpan Proyek</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveProyek(e) {
+      e.preventDefault();
+      state.proyek.unshift({
+        id: 'PRJ-2026-0' + (state.proyek.length + 1),
+        nama: document.getElementById('prj-nama').value,
+        klien: document.getElementById('prj-klien').value,
+        metode: document.getElementById('prj-metode').value,
+        nilaiKontrak: Number(document.getElementById('prj-nilai').value),
+        progress: 10,
+        targetSelesai: document.getElementById('prj-target').value,
+        statusK3: 'Zero Accident (Aman)',
+        pm: 'Bambang Sutrisno, ST',
+        lokasi: document.getElementById('prj-lokasi').value
+      });
+      closeDynamicModal();
+      renderProyek(document.getElementById('main-content'));
+      showToast('Proyek baru berhasil ditambahkan.');
+    }
+
+    function openDetailProyekModal(index) {
+      const p = state.proyek[index];
+      openDynamicModal('Detail & Update Progres Lapangan', `
+        <form onsubmit="updateProyekProgress(event, ${index})" class="space-y-4 text-xs">
+          <div class="p-4 rounded-xl bg-brand-blush border border-brand-pink/50">
+            <span class="text-[11px] font-bold text-brand-grey">${p.id} • ${p.lokasi}</span>
+            <h4 class="font-display font-bold text-sm text-brand-slate mt-0.5">${p.nama}</h4>
+            <p class="text-brand-grey mt-1">Klien: ${p.klien} | PM: ${p.pm}</p>
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-slate mb-1">Update Persentase Progres Fisik (%)</label>
+            <input type="number" id="upd-progress" min="0" max="100" value="${p.progress}" required class="w-full p-2.5 border border-gray-300 rounded-xl font-bold" />
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-slate mb-1">Status Kepatuhan K3 Lapangan</label>
+            <select id="upd-k3" class="w-full p-2.5 border border-gray-300 rounded-xl bg-white">
+              <option value="Zero Accident (Aman)" ${p.statusK3 === 'Zero Accident (Aman)' ? 'selected' : ''}>Zero Accident (Aman)</option>
+              <option value="Inspeksi Rutin Mingguan" ${p.statusK3 === 'Inspeksi Rutin Mingguan' ? 'selected' : ''}>Inspeksi Rutin Mingguan</option>
+              <option value="Perlu Evaluasi APD" ${p.statusK3 === 'Perlu Evaluasi APD' ? 'selected' : ''}>Perlu Evaluasi APD</option>
+            </select>
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeDynamicModal()" class="px-4 py-2 rounded-xl border border-gray-300 font-semibold">Tutup</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-brand-pink font-bold text-brand-slate">Simpan Pembaruan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function updateProyekProgress(e, index) {
+      e.preventDefault();
+      state.proyek[index].progress = Number(document.getElementById('upd-progress').value);
+      state.proyek[index].statusK3 = document.getElementById('upd-k3').value;
+      closeDynamicModal();
+      renderProyek(document.getElementById('main-content'));
+      showToast('Progres fisik & status K3 proyek diperbarui.');
+    }
+
+    function openAddSuratModal() {
+      const isMasuk = state.suratTab === 'masuk';
+      openDynamicModal(`Catat ${isMasuk ? 'Surat Masuk' : 'Surat Keluar'} Baru`, `
+        <form onsubmit="saveSurat(event)" class="space-y-4 text-xs">
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Nomor Surat Resmi</label>
+            <input type="text" id="srt-no" placeholder="016/PPM-DIR/XII/2026" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">${isMasuk ? 'Instansi Pengirim' : 'Tujuan Penerima'}</label>
+            <input type="text" id="srt-pihak" placeholder="Nama Perusahaan / Instansi" required class="w-full p-2.5 border border-gray-300 rounded-xl" />
+          </div>
+          <div>
+            <label class="block font-semibold text-brand-grey mb-1">Perihal Dokumen</label>
+            <textarea id="srt-perihal" rows="3" placeholder="Tuliskan ringkasan isi surat (SPK, Invoice, Izin K3, dll)..." required class="w-full p-2.5 border border-gray-300 rounded-xl"></textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-3">
+            <button type="button" onclick="closeDynamicModal()" class="px-4 py-2 rounded-xl border border-gray-300 font-semibold">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-brand-pink font-bold text-brand-slate">Simpan Arsip Surat</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveSurat(e) {
+      e.preventDefault();
+      const isMasuk = state.suratTab === 'masuk';
+      const newObj = {
+        no: document.getElementById('srt-no').value,
+        tanggal: '05 Des 2026',
+        perihal: document.getElementById('srt-perihal').value,
+        status: isMasuk ? 'Baru Diterima' : 'Terkirim'
+      };
+      if (isMasuk) {
+        newObj.pengirim = document.getElementById('srt-pihak').value;
+        state.suratMasuk.unshift(newObj);
+      } else {
+        newObj.tujuan = document.getElementById('srt-pihak').value;
+        state.suratKeluar.unshift(newObj);
+      }
+      closeDynamicModal();
+      renderSurat(document.getElementById('main-content'));
+      showToast(`Arsip ${isMasuk ? 'surat masuk' : 'surat keluar'} berhasil disimpan.`);
+    }
+
+    // 9. SIMULASI LOGOUT & LOGIN KEMBALI
+    function openLogoutModal() {
+      document.getElementById('logout-modal').classList.remove('hidden');
+    }
+
+    function closeLogoutModal() {
+      document.getElementById('logout-modal').classList.add('hidden');
+    }
+
+    function confirmLogout() {
+      closeLogoutModal();
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+      navigateTo('profile');
+      showToast('Selamat datang kembali di SIM PT Primahagia Persada Mandiri.');
+    });
+
+    // Inisialisasi Halaman Awal saat Window Load
+    window.onload = function() {
+      navigateTo('profile');
+    };
+  </script>
+</body>
+</html>
